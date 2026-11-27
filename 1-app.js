@@ -93,12 +93,34 @@ function projects(){const ps=LS.g('projects',[]);$('#main').innerHTML=(ps.length
   document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ps.splice(b.dataset.x,1);LS.s('projects',ps);projects()});
   $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({projects:ps,fav:LS.g('fav',[]),studio:st})],{type:'application/json'}));a.download='ayah-studio-backup.json';a.click()};
   $('#im').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!Array.isArray(d.projects))throw 0;LS.s('projects',d.projects);LS.s('fav',d.fav||[]);toast('تم الاستيراد');projects()}catch(e){toast('ملف غير صالح')}};i.click()}}
+const CANON=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const QHASH='706c3ca95860080e9af14fb014d3d4da94f04a31af31c43452805f6f6f556da0';
+async function integrity(){const out=[];let bad=0;
+  if(Q.length!==114){out.push('عدد السور '+Q.length+' بدل ١١٤');bad++}
+  let tot=0;Q.forEach((x,i)=>{tot+=x.ayahs.length;if(x.ayahs.length!==CANON[i]){out.push('سورة '+(i+1)+': '+x.ayahs.length+' آية بدل '+CANON[i]);bad++}if(x.ayahs.some(a=>!a||a.length<2)){out.push('آية فارغة في سورة '+(i+1));bad++}});
+  if(tot!==6236){out.push('إجمالي الآيات '+tot+' بدل ٦٢٣٦');bad++}
+  let hs='غير متاح';try{const b=await fetch('quran.json').then(r=>r.arrayBuffer());const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');hs=h===QHASH?'مطابق':'مختلف';if(h!==QHASH)bad++}catch(e){}
+  return {bad,out,hs,tot}}
+function checkText(t){const nz=x=>norm(x).replace(/[﴿﴾٠-٩0-9]/g,'').replace(/ا/g,'').replace(/\s+/g,' ').trim();const v=nz(t);if(v.length<3)return null;
+  const hits=[];const words=v.split(' ');let best=null;
+  for(const s of Q){const N=s.ayahs.map(nz);for(let i=0;i<N.length;i++){let a=N[i];
+    for(let k=0;k<5&&i+k<N.length;k++){if(k>0)a=a+' '+N[i+k];
+      if(a===v){hits.push([s.n,i+1,'exact',i+k+1]);break}
+      if(k===0&&a.includes(v)){hits.push([s.n,i+1,'part',i+1]);break}}
+    const aw=N[i].split(' ');const ov=words.filter(w=>aw.includes(w)).length/Math.max(words.length,aw.length);if(!best||ov>best.ov)best={ov,n:s.n,a:i+1,miss:words.filter(w=>!aw.includes(w)),text:s.ayahs[i]}}}
+  return {hits,best}}
 function more(){const ps=LS.g('projects',[]);$('#main').innerHTML=`<div class="card"><h3>حالة الميزات (بصراحة)</h3>
   <div class="ok">✔ نص القرآن الكامل ١١٤ سورة (api.alquran.cloud، الرسم العثماني)</div><div class="ok">✔ ${REC.length} قارئ من EveryAyah ومعاينة صوت</div><div class="ok">✔ بحث بالكلمات، فحص الجودة، حفظ مشاريع، نسخ احتياطي</div><div class="ok">✔ إنتاج MP4 عمودي ٩:١٦ (٧٢٠ و١٠٨٠) عند الوكيل بزر تنفيذ</div>
   <div class="err">✖ تظليل الكلمات بالتزامن مع التلاوة (التزامن حاليًا آية بآية)</div><div class="err">✖ خلفيات صور وفيديو حقيقية بتراخيص (حاليًا تدرجات)</div><div class="err">✖ ربط تيك توك الرسمي OAuth وتحليلاته (يحتاج موافقة تيك توك على التطبيق)</div><div class="err">✖ AI Video Director والبحث بالمعنى (بدون اشتراك لسه مش مبنية)</div><div class="err">✖ الجدولة التلقائية (النشر يتم بعد موافقتك على المعاينة)</div></div>
+  <div class="card"><h3>فاحص نص القرآن</h3><small>١) يفحص أن بيانات التطبيق سليمة (عدد السور والآيات بالنسبة للمصحف المتعارف عليه، وبصمة الملف). ٢) الصق أي نص وسيتم مقارنته بنص المصحف داخل التطبيق.</small><button class="btn sec" id="ic">فحص سلامة البيانات</button><div id="icr"></div><textarea id="ct" rows="3" placeholder="الصق آية أو أكثر هنا" style="width:100%;margin-top:8px"></textarea><button class="btn sec" id="cb">قارن بالمصحف</button><div id="cr"></div></div>
   <div class="card"><h3>إحصائيات</h3>عدد المشاريع: ${ps.length}<br>القراء المفضلون: ${LS.g('fav',[]).length}</div>
   <div class="card"><h3>النشر على تيك توك</h3><small>تيك توك API الرسمي يحتاج تسجيل تطبيق ومراجعة منهم. حاليًا النشر يتم من المتصفح عند الوكيل بحسابك بعد ما توافق على المعاينة. لا يتم تخزين كلمة مرور تيك توك في التطبيق.</small></div>
-  <div class="card"><button class="btn sec" id="clr">مسح بيانات التطبيق المحلية</button></div>`;$('#clr').onclick=()=>{if(confirm('مسح المشاريع والمفضلة؟')){Object.keys(localStorage).filter(k=>k.startsWith('ayah_')).forEach(k=>localStorage.removeItem(k));toast('تم');more()}}}
+  <div class="card"><button class="btn sec" id="clr">مسح بيانات التطبيق المحلية</button></div>`;$('#ic').onclick=async()=>{$('#icr').innerHTML='<small>جارٍ الفحص...</small>';const r=await integrity();$('#icr').innerHTML=(r.bad?'<div class="err">✖ '+r.out.join('<br>')+'</div>':'<div class="ok">✔ ١١٤ سورة و'+AD(r.tot)+' آية، العدد مطابق لكل سورة</div>')+'<small>بصمة الملف: '+r.hs+' (مقارنة بنسخة التطبيق الأصلية، وليست بمصدر خارجي)</small>'};
+  $('#cb').onclick=()=>{const r=checkText($('#ct').value);const b=$('#cr');if(!r){b.innerHTML='<small>اكتب نصًا أطول</small>';return}
+    if(r.hits.length){b.innerHTML=r.hits.slice(0,8).map(h=>`<div class="ok">✔ ${h[2]==='exact'?'مطابق لآية كاملة':'جزء من آية'}: ${Q[h[0]-1].ar} ${AD(h[0])}:${AD(h[1])}${h[3]>h[1]?'-'+AD(h[3]):''}</div>`).join('')+'<small>المقارنة تتجاهل التشكيل والألف وأشكال الياء والتاء المربوطة.</small>'}
+    else if(r.best&&r.best.ov>0.5)b.innerHTML=`<div class="err">✖ غير مطابق. أقرب آية: ${Q[r.best.n-1].ar} ${AD(r.best.n)}:${AD(r.best.a)} (تشابه ${Math.round(r.best.ov*100)}٪)</div><div class="ayah" style="font-size:20px">${r.best.text}</div><small>كلمات غير موجودة في الآية: ${r.best.miss.join('، ')||'لا شيء'}</small>`;
+    else b.innerHTML='<div class="err">✖ لا توجد آية مطابقة أو قريبة في المصحف.</div>'};
+  $('#clr').onclick=()=>{if(confirm('مسح المشاريع والمفضلة؟')){Object.keys(localStorage).filter(k=>k.startsWith('ayah_')).forEach(k=>localStorage.removeItem(k));toast('تم');more()}}}
 const V={studio,reciters,templates,projects,more};
 function go(t){tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));V[t]();scrollTo(0,0)}
 (async()=>{if(LS.g('light',false))document.body.classList.add('light');$('#themeBtn').onclick=()=>{const l=document.body.classList.toggle('light');LS.s('light',l)};
