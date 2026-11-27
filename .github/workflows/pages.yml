@@ -1,0 +1,37 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: assemble
+        run: |
+          mkdir _site
+          git log --reverse --name-only --pretty=format: | awk 'NF && !s[$0]++' | while read -r f; do
+            [ -f "$f" ] || continue
+            case "$f" in *.md|.github/*) continue;; esac
+            b=$(basename "$f" | sed -E 's/^[0-9]+-//')
+            d=$(dirname "$f")
+            mkdir -p "_site/$d"
+            cp "$f" "_site/$d/$b"
+          done
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v4
