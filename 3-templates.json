@@ -1,0 +1,97 @@
+{
+ "night": {
+  "name": "ليل ونجوم",
+  "bg1": "#05070d",
+  "bg2": "#0b2a22",
+  "gold": "#d4b46a",
+  "text": "#fbf7ea",
+  "panel": "#000000",
+  "panel_alpha": 0.35,
+  "stars": 260
+ },
+ "haram": {
+  "name": "مكة - الحرم (فيديو حقيقي)",
+  "bg1": "#0a0a0a",
+  "bg2": "#3b2f12",
+  "gold": "#e3c77e",
+  "text": "#fffaf0",
+  "panel": "#000000",
+  "panel_alpha": 0.4,
+  "stars": 60,
+  "video": "haram",
+  "poster": "poster_haram.jpg",
+  "credit": "Pexels (free licence) https://www.pexels.com/video/nighttime-view-of-masjid-al-haram-mecca-35155756/"
+ },
+ "nature": {
+  "name": "الطبيعة الهادئة",
+  "bg1": "#0c2a1f",
+  "bg2": "#1f5a3c",
+  "gold": "#e8d49a",
+  "text": "#fbfff6",
+  "panel": "#000000",
+  "panel_alpha": 0.3,
+  "stars": 0
+ },
+ "fajr": {
+  "name": "الفجر",
+  "bg1": "#101a3a",
+  "bg2": "#8a5a4a",
+  "gold": "#ffe3a0",
+  "text": "#fffdf5",
+  "panel": "#0a0f25",
+  "panel_alpha": 0.35,
+  "stars": 40
+ },
+ "rain": {
+  "name": "مطر (فيديو حقيقي)",
+  "bg1": "#0b1218",
+  "bg2": "#26343f",
+  "gold": "#cfd8c0",
+  "text": "#f4fbff",
+  "panel": "#000000",
+  "panel_alpha": 0.35,
+  "stars": 0,
+  "video": "rain",
+  "poster": "poster_rain.jpg",
+  "credit": "Pexels (free licence) https://www.pexels.com/video/raindrops-on-window-glass-moody-atmosphere-36257234/"
+ },
+ "madinah": {
+  "bg1": "#101820",
+  "bg2": "#000",
+  "gold": "#e8cf8e",
+  "text": "#fbf7ea",
+  "panel": "#000",
+  "panel_alpha": 0.4,
+  "stars": false,
+  "name": "المدينة - المسجد النبوي (فيديو حقيقي)",
+  "video": "madinah",
+  "poster": "poster_madinah.jpg",
+  "credit": "Pexels (free licence) https://www.pexels.com/video/peaceful-courtyard-at-al-masjid-an-nabawi-35250210/"
+ },
+ "mushaf": {
+  "bg1": "#101820",
+  "bg2": "#000",
+  "gold": "#e8cf8e",
+  "text": "#fbf7ea",
+  "panel": "#000",
+  "panel_alpha": 0.4,
+  "stars": false,
+  "name": "المصحف (فيديو حقيقي)",
+  "video": "mushaf",
+  "poster": "poster_mushaf.jpg",
+  "credit": "Pexels (free licence) https://www.pexels.com/video/an-open-page-of-quran-8165472/"
+ },
+ "ramadan": {
+  "bg1": "#101820",
+  "bg2": "#000",
+  "gold": "#e8cf8e",
+  "text": "#fbf7ea",
+  "panel": "#000",
+  "panel_alpha": 0.4,
+  "stars": false,
+  "name": "هلال (فيديو حقيقي - مش فانوس مصري)",
+  "video": "ramadan",
+  "poster": "poster_ramadan.jpg",
+  "credit": "Pexels (free licence) https://www.pexels.com/video/crescent-moon-over-rooftops-at-night-40839431/"
+ }
+}
