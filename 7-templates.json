@@ -1,0 +1,52 @@
+{
+ "night": {
+  "name": "ليل ونجوم",
+  "bg1": "#05070d",
+  "bg2": "#0b2a22",
+  "gold": "#d4b46a",
+  "text": "#fbf7ea",
+  "panel": "#000000",
+  "panel_alpha": 0.35,
+  "stars": 260
+ },
+ "haram": {
+  "name": "الحرم المكي",
+  "bg1": "#0a0a0a",
+  "bg2": "#3b2f12",
+  "gold": "#e3c77e",
+  "text": "#fffaf0",
+  "panel": "#000000",
+  "panel_alpha": 0.4,
+  "stars": 60
+ },
+ "nature": {
+  "name": "الطبيعة الهادئة",
+  "bg1": "#0c2a1f",
+  "bg2": "#1f5a3c",
+  "gold": "#e8d49a",
+  "text": "#fbfff6",
+  "panel": "#000000",
+  "panel_alpha": 0.3,
+  "stars": 0
+ },
+ "fajr": {
+  "name": "الفجر",
+  "bg1": "#101a3a",
+  "bg2": "#8a5a4a",
+  "gold": "#ffe3a0",
+  "text": "#fffdf5",
+  "panel": "#0a0f25",
+  "panel_alpha": 0.35,
+  "stars": 40
+ },
+ "rain": {
+  "name": "المطر",
+  "bg1": "#0b1218",
+  "bg2": "#26343f",
+  "gold": "#cfd8c0",
+  "text": "#f4fbff",
+  "panel": "#000000",
+  "panel_alpha": 0.35,
+  "stars": 0
+ }
+}

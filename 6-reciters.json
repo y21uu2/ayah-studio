@@ -1,0 +1,262 @@
+[
+ {
+  "id": "alafasy",
+  "name": "مشاري العفاسي",
+  "sub": "Alafasy_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "husary",
+  "name": "محمود خليل الحصري",
+  "sub": "Husary_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "husary_mujawwad",
+  "name": "الحصري (مجود)",
+  "sub": "Husary_128kbps_Mujawwad",
+  "style": "مجود",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "minshawy",
+  "name": "محمد صديق المنشاوي",
+  "sub": "Minshawy_Murattal_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "minshawy_mujawwad",
+  "name": "المنشاوي (مجود)",
+  "sub": "Minshawy_Mujawwad_192kbps",
+  "style": "مجود",
+  "bitrate": "192kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "basit",
+  "name": "عبد الباسط عبد الصمد",
+  "sub": "Abdul_Basit_Murattal_192kbps",
+  "style": "مرتل",
+  "bitrate": "192kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "basit_mujawwad",
+  "name": "عبد الباسط (مجود)",
+  "sub": "Abdul_Basit_Mujawwad_128kbps",
+  "style": "مجود",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "sudais",
+  "name": "عبد الرحمن السديس",
+  "sub": "Abdurrahmaan_As-Sudais_192kbps",
+  "style": "مرتل",
+  "bitrate": "192kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "shuraym",
+  "name": "سعود الشريم",
+  "sub": "Saood_ash-Shuraym_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "muaiqly",
+  "name": "ماهر المعيقلي",
+  "sub": "MaherAlMuaiqly128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "rifai",
+  "name": "هاني الرفاعي",
+  "sub": "Hani_Rifai_192kbps",
+  "style": "مرتل",
+  "bitrate": "192kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "hudhaify",
+  "name": "علي الحذيفي",
+  "sub": "Hudhaify_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "shaatree",
+  "name": "أبو بكر الشاطري",
+  "sub": "Abu_Bakr_Ash-Shaatree_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "ayyoub",
+  "name": "محمد أيوب",
+  "sub": "Muhammad_Ayyoub_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "jibreel",
+  "name": "محمد جبريل",
+  "sub": "Muhammad_Jibreel_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "budair",
+  "name": "صلاح البدير",
+  "sub": "Salah_Al_Budair_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "ajamy",
+  "name": "أحمد العجمي",
+  "sub": "ahmed_ibn_ali_al_ajamy_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "qatami",
+  "name": "ناصر القطامي",
+  "sub": "Nasser_Alqatami_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "dussary",
+  "name": "ياسر الدوسري",
+  "sub": "Yasser_Ad-Dussary_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "tablawi",
+  "name": "محمد الطبلاوي",
+  "sub": "Mohammad_al_Tablaway_128kbps",
+  "style": "مرتل",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "banna",
+  "name": "محمود علي البنا",
+  "sub": "mahmoud_ali_al_banna_32kbps",
+  "style": "مرتل",
+  "bitrate": "32kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "mustafa",
+  "name": "مصطفى إسماعيل",
+  "sub": "Mustafa_Ismail_48kbps",
+  "style": "مرتل",
+  "bitrate": "48kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "ghamadi",
+  "name": "سعد الغامدي",
+  "sub": "Ghamadi_40kbps",
+  "style": "مرتل",
+  "bitrate": "40kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "husary_muallim",
+  "name": "الحصري (المعلم)",
+  "sub": "Husary_Muallim_128kbps",
+  "style": "تعليمي",
+  "bitrate": "128kbps",
+  "riwaya": "حفص عن عاصم",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "warsh_dosary",
+  "name": "إبراهيم الدوسري (ورش)",
+  "sub": "warsh/warsh_ibrahim_aldosary_128kbps",
+  "style": "ورش عن نافع",
+  "bitrate": "128kbps",
+  "riwaya": "ورش عن نافع",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ },
+ {
+  "id": "warsh_basit",
+  "name": "عبد الباسط (ورش)",
+  "sub": "warsh/warsh_Abdul_Basit_128kbps",
+  "style": "ورش عن نافع",
+  "bitrate": "128kbps",
+  "riwaya": "ورش عن نافع",
+  "source": "everyayah.com",
+  "license": "تسجيلات متاحة للتحميل والاستخدام العام عبر EveryAyah؛ الحقوق محفوظة للقارئ ولأصحابها"
+ }
+]
