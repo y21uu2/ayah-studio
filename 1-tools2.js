@@ -9,10 +9,10 @@ let last='',lastAt=0;
 const snap=()=>JSON.stringify({studio:st,projects:LS.g('projects',[]),fav:LS.g('fav',[])});
 async function autosaveInit(){
   try{
-    if(localStorage.getItem('ayah_studio')===null){const d=await idbGet('draft');
+    if(localStorage.getItem('ayah_auto')===null){const d=await idbGet('draft');
       if(d&&d.studio){Object.assign(st,d.studio);save();if(d.projects&&localStorage.getItem('ayah_projects')===null)LS.s('projects',d.projects);if(d.fav&&localStorage.getItem('ayah_fav')===null)LS.s('fav',d.fav);
         toast('تم استرجاع آخر مسودة محفوظة تلقائيًا');if(tab==='studio')studio()}}
-    setInterval(async()=>{if(localStorage.getItem('ayah_studio')===null)return;const s=snap();if(s===last)return;try{await idbSet('draft',JSON.parse(s));last=s;lastAt=Date.now()}catch(e){}},1500);
+    localStorage.setItem('ayah_auto','1');setInterval(async()=>{const s=snap();if(s===last)return;try{await idbSet('draft',JSON.parse(s));last=s;lastAt=Date.now()}catch(e){}},1500);
   }catch(e){window.AYIDB.err=String(e)}}
 window.AYAUTO={info:()=>lastAt};
 // timing helpers
@@ -69,6 +69,7 @@ const run=async(kind)=>{const b=$('#sr');if(validate().length){b.innerHTML='<div
   b.innerHTML='<div class="ok">✔ '+nm+' ('+c.length+' سطر، المدة '+c[c.length-1][1].toFixed(1)+' ث)</div><pre style="white-space:pre-wrap;font-size:12px">'+txt.split('\n').slice(0,10).join('\n')+'</pre>';dl(nm,txt,kind==='v'?'text/vtt':'application/x-subrip')};
 $('#s1').onclick=()=>run('s');$('#s2').onclick=()=>run('v');$('#s3').onclick=()=>run('w');
 const th=async(w,h)=>{$('#thr').innerHTML='<small>...</small>';const c=await thumb(w,h);c.style.cssText='width:100%;max-width:300px;border-radius:10px;margin-top:8px';$('#thr').innerHTML='';$('#thr').appendChild(c);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`ayah-thumb-${st.s}-${st.f}-${w}x${h}.png`;a.textContent='⬇ تحميل PNG';a.className='btn sm';a.style.display='inline-block';$('#thr').appendChild(a)};
+$('#clr').onclick=async()=>{if(confirm('مسح المشاريع والمفضلة والمسودة؟')){Object.keys(localStorage).filter(k=>k.startsWith('ayah_')).forEach(k=>localStorage.removeItem(k));try{await idbSet('draft',null)}catch(e){}last='';toast('تم');V.more()}};
 $('#th1').onclick=()=>th(1080,1920);$('#th2').onclick=()=>th(1080,1350)};
 const w8=setInterval(()=>{if(typeof Q!=="undefined"&&Q){clearInterval(w8);autosaveInit()}},200);
 })();
