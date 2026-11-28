@@ -71,5 +71,32 @@ $('#s1').onclick=()=>run('s');$('#s2').onclick=()=>run('v');$('#s3').onclick=()=
 const th=async(w,h)=>{$('#thr').innerHTML='<small>...</small>';const c=await thumb(w,h);c.style.cssText='width:100%;max-width:300px;border-radius:10px;margin-top:8px';$('#thr').innerHTML='';$('#thr').appendChild(c);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`ayah-thumb-${st.s}-${st.f}-${w}x${h}.png`;a.textContent='⬇ تحميل PNG';a.className='btn sm';a.style.display='inline-block';$('#thr').appendChild(a)};
 $('#clr').onclick=async()=>{if(confirm('مسح المشاريع والمفضلة والمسودة؟')){Object.keys(localStorage).filter(k=>k.startsWith('ayah_')).forEach(k=>localStorage.removeItem(k));try{await idbSet('draft',null)}catch(e){}last='';toast('تم');V.more()}};
 $('#th1').onclick=()=>th(1080,1920);$('#th2').onclick=()=>th(1080,1350)};
+
+// ---- advanced options: word-timing editor, ending screen, low-memory mode ----
+const rq0=window.request;
+window.request=function(){const r=rq0();if(!r)return r;if(st.en)r.en=st.en;if(st.low){r.sz='720';r.lo=1}
+  const wt={};for(let a=st.f;a<=st.t;a++){const m=(st.wt||{})[st.s+':'+a];if(m&&m.some(v=>+v!==1))wt[a]=m.map(Number)}if(Object.keys(wt).length)r.wt=wt;return r};
+const stu0=studio;
+function studio2(){stu0();const m=$('#main');const s=Q[st.s-1];st.wt=st.wt||{};
+  const n=st.t-st.f+1;let ed='';
+  if(n>6)ed='<small>محرر التوقيت متاح لحد ٦ آيات في الطلب الواحد. قلّل نطاق الآيات.</small>';
+  else for(let a=st.f;a<=st.t;a++){const ws=s.ayahs[a-1].split(/\s+/).filter(Boolean);const cur=st.wt[st.s+':'+a]||[];
+    ed+=`<div style="margin:8px 0"><b>${AD(a)}</b><div class="chips" style="flex-wrap:wrap">${ws.map((w,i)=>`<label style="display:inline-block;text-align:center;margin:2px"><span class="ayah" style="font-size:18px">${w}</span><input type="number" class="wtI" data-a="${a}" data-i="${i}" data-n="${ws.length}" min="0.3" max="3" step="0.1" value="${cur[i]??1}" style="width:58px"></label>`).join('')}</div></div>`}
+  const c=H(`<div class="card" id="adv"><h3>خيارات متقدمة</h3>
+  <label>شاشة الختام (عبارة «صدق الله العظيم» في آخر الفيديو)</label><select id="en"><option value="0">بدون</option><option value="3">٣ ثواني</option><option value="5">٥ ثواني</option></select>
+  <label><input type="checkbox" id="low"> وضع الذاكرة المنخفضة (يثبّت الجودة 720p ويشيل المعاينات والصور الثقيلة)</label>
+  <h4 style="margin:10px 0 4px">محرر توقيت الكلمات</h4><small>الرقم تحت كل كلمة = سرعة ظهورها النسبية (١ = التوقيت التقديري التلقائي، ٢ = تاخد وقت أطول، ٠٫٥ = أسرع). ده بيغيّر سرعة التظليل في الفيديو، وليس مزامنة دقيقة مع صوت القارئ.</small>${ed}<button class="btn sec sm" id="wtr">إعادة ضبط التوقيت</button></div>`);
+  m.insertBefore(c,m.querySelector('.card.warn')||null);
+  $('#en').value=String(st.en||0);$('#en').onchange=e=>{st.en=+e.target.value;save()};
+  const lo=$('#low');lo.checked=!!st.low;lo.onchange=()=>{st.low=lo.checked;if(st.low)st.sz='720';save();studio2()};
+  document.querySelectorAll('.wtI').forEach(i=>i.onchange=()=>{const a=i.dataset.a,k=st.s+':'+a;const arr=st.wt[k]&&st.wt[k].length==+i.dataset.n?st.wt[k]:Array(+i.dataset.n).fill(1);arr[+i.dataset.i]=Math.max(.3,Math.min(3,+i.value||1));st.wt[k]=arr;save()});
+  $('#wtr').onclick=()=>{for(let a=st.f;a<=st.t;a++)delete st.wt[st.s+':'+a];save();studio2()};
+  if(st.low){const z=$('#sz');if(z){z.value='720';[...z.options].forEach(o=>{if(o.value==='1080')o.disabled=true});z.disabled=true}
+    document.querySelectorAll('#main .card').forEach(cd=>{if(cd.querySelector('.pv'))cd.remove()});}
+}
+window.studio=studio2;V.studio=studio2;
+const tpl0=templates;
+function templates2(){tpl0();if(st.low){document.querySelectorAll('#main img').forEach(i=>{const p=document.createElement('small');p.textContent='(الصورة مخفية في وضع الذاكرة المنخفضة)';i.replaceWith(p)})}}
+window.templates=templates2;V.templates=templates2;
 const w8=setInterval(()=>{if(typeof Q!=="undefined"&&Q){clearInterval(w8);autosaveInit()}},200);
 })();
