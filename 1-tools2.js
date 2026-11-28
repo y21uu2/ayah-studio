@@ -159,5 +159,48 @@ window.studio=function(){stu1();const m=$('#main');const s=Q[st.s-1];const adv=$
   $('#csv').onclick=()=>{const n=$('#cn').value.trim();if(!n)return toast('اكتب اسم القالب');const a=LS.g('ctpls',[]);a.unshift({n,v:rd()});LS.s('ctpls',a.slice(0,20));lst();toast('اتحفظ')};
 };
 V.studio=window.studio;
+
+// ---- batch 5: collections, bookmarks, undo/redo, daily ayah, waveform, project notes/tags ----
+const HIST={a:[],i:-1,busy:false};
+const snapS=()=>JSON.stringify({s:st.s,f:st.f,t:st.t,r:st.r,tp:st.tp,tr:st.tr,sz:st.sz,vol:st.vol,gap:st.gap,en:st.en,low:st.low,safe:st.safe,wt:st.wt,ct:st.ct,useCt:st.useCt});
+setInterval(()=>{if(HIST.busy||!Q)return;const x=snapS();if(HIST.a[HIST.i]===x)return;HIST.a=HIST.a.slice(0,HIST.i+1);HIST.a.push(x);if(HIST.a.length>50)HIST.a.shift();HIST.i=HIST.a.length-1;ub()},400);
+function ub(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=HIST.i<=0;if(r)r.disabled=HIST.i>=HIST.a.length-1}
+function hgo(d){const j=HIST.i+d;if(j<0||j>=HIST.a.length)return false;HIST.busy=true;HIST.i=j;const o=JSON.parse(HIST.a[j]);Object.keys(o).forEach(k=>{if(o[k]===undefined)delete st[k];else st[k]=o[k]});save();studio();setTimeout(()=>{HIST.busy=false},600);return true}
+window.AYHIST={undo:()=>hgo(-1),redo:()=>hgo(1),state:()=>({i:HIST.i,n:HIST.a.length})};
+const daily=async()=>{const d=new Date();const k=d.getFullYear()*400+d.getMonth()*31+d.getDate();const refs=[];TOP.forEach(t=>t.refs.forEach(r=>refs.push(r)));if(!refs.length)return null;return refs[k%refs.length]};
+window.AYDAILY=daily;
+const stu2=window.studio;
+window.studio=function(){stu2();const m=$('#main');const a2=$('#adv2');
+  const c=H(`<div class="card" id="adv3"><h3>أدوات ٣: مكتبتي</h3>
+  <div class="row"><button class="btn sec sm" id="undo">↶ تراجع</button><button class="btn sec sm" id="redo">↷ إعادة</button></div>
+  <small>التراجع والإعادة لآخر ٥٠ تعديل في إعدادات الاستوديو (سورة، آيات، قارئ، قالب، خيارات).</small>
+  <h4 style="margin:10px 0 4px">آية اليوم</h4><div id="dy"></div>
+  <h4 style="margin:10px 0 4px">إشارات مرجعية</h4><div class="row"><button class="btn sec sm" id="bmA">🔖 احفظ النطاق الحالي</button></div><div id="bml"></div>
+  <h4 style="margin:10px 0 4px">مجموعات الآيات</h4><div class="row"><input id="cgn" placeholder="اسم المجموعة (مثال: تدبر الجمعة)" style="flex:1"><button class="btn sec sm" id="cgA">أضف النطاق الحالي</button></div><div id="cgl"></div>
+  <h4 style="margin:10px 0 4px">موجة الصوت</h4><button class="btn sec sm" id="wvb">اعرض موجة الآية الأولى</button><div id="wv"></div></div>`);
+  (a2||m.lastChild).after(c);
+  $('#undo').onclick=()=>hgo(-1);$('#redo').onclick=()=>hgo(1);ub();
+  const nm=(n,f,t)=>`${Q[n-1].ar} ${AD(f)}${t>f?'-'+AD(t):''}`;
+  daily().then(r=>{if(!r)return;$('#dy').innerHTML=`<div class="ayah" style="font-size:20px">${Q[r[0]-1].ayahs.slice(r[1]-1,r[2]).join(' ')}</div><small>${nm(r[0],r[1],r[2])} · من قائمة مراجع مختارة يدويًا، مش تفسير</small><button class="btn sm" id="dyU">استخدمها</button>`;$('#dyU').onclick=()=>{st.s=r[0];st.f=r[1];st.t=r[2];save();studio()}});
+  const apply=x=>{st.s=x.s;st.f=x.f;st.t=x.t;save();studio();scrollTo(0,0)};
+  const bmr=()=>{const b=LS.g('bms',[]);$('#bml').innerHTML=b.map((x,i)=>`<div class="li"><div>${nm(x.s,x.f,x.t)}</div><div class="row"><button class="btn sm sec" data-bo="${i}">فتح</button><button class="btn sm sec" data-bx="${i}">حذف</button></div></div>`).join('')||'<small>لا توجد إشارات</small>';
+    document.querySelectorAll('[data-bo]').forEach(e=>e.onclick=()=>apply(LS.g('bms',[])[e.dataset.bo]));document.querySelectorAll('[data-bx]').forEach(e=>e.onclick=()=>{const a=LS.g('bms',[]);a.splice(e.dataset.bx,1);LS.s('bms',a);bmr()})};bmr();
+  $('#bmA').onclick=()=>{const a=LS.g('bms',[]);if(a.some(x=>x.s===st.s&&x.f===st.f&&x.t===st.t))return toast('محفوظة قبل كده');a.unshift({s:st.s,f:st.f,t:st.t});LS.s('bms',a.slice(0,100));bmr();toast('اتحفظت')};
+  const cgr=()=>{const g=LS.g('cols',{});$('#cgl').innerHTML=Object.keys(g).map(k=>`<div class="card" style="margin:6px 0"><b>${k}</b> <small>(${AD(g[k].length)})</small>${g[k].map((x,i)=>`<div class="li"><div>${nm(x.s,x.f,x.t)}</div><div class="row"><button class="btn sm sec" data-co="${k}|${i}">فتح</button><button class="btn sm sec" data-cx="${k}|${i}">حذف</button></div></div>`).join('')}<button class="btn sm sec" data-cd="${k}">حذف المجموعة</button></div>`).join('')||'<small>لا توجد مجموعات</small>';
+    document.querySelectorAll('[data-co]').forEach(e=>e.onclick=()=>{const [k,i]=e.dataset.co.split('|');apply(LS.g('cols',{})[k][+i])});
+    document.querySelectorAll('[data-cx]').forEach(e=>e.onclick=()=>{const [k,i]=e.dataset.cx.split('|');const g=LS.g('cols',{});g[k].splice(+i,1);LS.s('cols',g);cgr()});
+    document.querySelectorAll('[data-cd]').forEach(e=>e.onclick=()=>{const g=LS.g('cols',{});delete g[e.dataset.cd];LS.s('cols',g);cgr()})};cgr();
+  $('#cgA').onclick=()=>{const n=$('#cgn').value.trim();if(!n)return toast('اكتب اسم المجموعة');const g=LS.g('cols',{});g[n]=g[n]||[];if(g[n].some(x=>x.s===st.s&&x.f===st.f&&x.t===st.t))return toast('موجودة في المجموعة');g[n].push({s:st.s,f:st.f,t:st.t});LS.s('cols',g);cgr();toast('اتضافت')};
+  $('#wvb').onclick=async()=>{const b=$('#wv');b.innerHTML='<small>بحمّل الصوت...</small>';try{const r=REC.find(x=>x.id===st.r);const u=EA+r.sub+'/'+String(st.s).padStart(3,'0')+String(st.f).padStart(3,'0')+'.mp3';const buf=await fetch(u).then(x=>{if(!x.ok)throw new Error('http '+x.status);return x.arrayBuffer()});
+    const ac=new (window.AudioContext||window.webkitAudioContext)();const ab=await ac.decodeAudioData(buf);const d=ab.getChannelData(0);const W=300,Hh=70,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;cv.style.cssText='width:100%;background:#0b0f1a;border-radius:8px';const x=cv.getContext('2d');x.fillStyle='#d4b46a';const step=Math.floor(d.length/W);let mx=0;const pk=[];for(let i=0;i<W;i++){let p=0;for(let j=0;j<step;j+=8){const v=Math.abs(d[i*step+j]||0);if(v>p)p=v}pk.push(p);mx=Math.max(mx,p)}pk.forEach((p,i)=>{const h=Math.max(1,p/mx*(Hh-6));x.fillRect(i,(Hh-h)/2,1,h)});
+    b.innerHTML='';b.appendChild(cv);const sm=document.createElement('small');sm.textContent=`المدة ${ab.duration.toFixed(2)} ث، ${ab.sampleRate} هرتز، ${ab.numberOfChannels==1?'مونو':'ستيريو'}`;b.appendChild(sm);window.AYWAVE={dur:ab.duration,peaks:pk.length,max:mx}}catch(e){b.innerHTML='<div class="err">✖ تعذّر تحليل الصوت في المتصفح: '+e.message+'</div>';window.AYWAVE={err:String(e)}}};
+};
+V.studio=window.studio;
+const pr0=V.projects;
+V.projects=function(){pr0();const ps=LS.g('projects',[]);document.querySelectorAll('#main [data-o]').forEach(b=>{const i=+b.dataset.o,p=ps[i];if(!p)return;const card=b.closest('.card');const d=document.createElement('div');d.style.cssText='width:100%;margin-top:6px';d.innerHTML=`<input class="pnote" data-i="${i}" placeholder="ملاحظة شخصية" value="${(p.note||'').replace(/"/g,'&quot;')}" style="width:100%;margin:2px 0"><input class="ptag" data-i="${i}" placeholder="وسوم مفصولة بفاصلة (جمعة، رمضان)" value="${(p.tags||[]).join('، ')}" style="width:100%">`;card.appendChild(d)});
+  document.querySelectorAll('.pnote').forEach(e=>e.onchange=()=>{const a=LS.g('projects',[]);a[+e.dataset.i].note=e.value;LS.s('projects',a)});
+  document.querySelectorAll('.ptag').forEach(e=>e.onchange=()=>{const a=LS.g('projects',[]);a[+e.dataset.i].tags=e.value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);LS.s('projects',a)});
+  const f=H('<input id="pflt" placeholder="فلترة بالوسم" style="width:100%;margin-bottom:8px">');$('#main').prepend(f);f.oninput=()=>{const v=f.value.trim();document.querySelectorAll('#main .card.li').forEach(c=>{const i=+c.querySelector('[data-o]').dataset.o;const t=(ps[i].tags||[]).join(' ');c.style.display=!v||t.includes(v)?'':'none'})}};
+V.projects=V.projects;
 const w8=setInterval(()=>{if(typeof Q!=="undefined"&&Q){clearInterval(w8);autosaveInit()}},200);
 })();
