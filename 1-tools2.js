@@ -266,3 +266,12 @@ function add(){const a=document.getElementById('aud3');if(!a||document.getElemen
  a.appendChild(d);const i=d.querySelector('#brt');i.value=st.br||'';i.oninput=()=>{st.br=i.value;save()}}
 const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
 })();
+// ---- background blur and slow zoom ----
+(function(){
+const prev=window.request;
+window.request=function(){const r=prev();if(!r)return r;const b=+st.bl,z=+st.zm;if(b>0)r.bl=b;if(z>0)r.zm=z;return r};
+function add(){const a=document.getElementById('aud3');if(!a||document.getElementById('bgbl'))return;
+ const d=document.createElement('div');d.innerHTML='<h4 style="margin:10px 0 4px">الخلفية: تغبيش وحركة كاميرا</h4><label>تغبيش الخلفية <select id="bgbl"><option value="0">بدون</option><option value="3">خفيف</option><option value="6">متوسط</option><option value="10">قوي</option></select></label><br><label>حركة تقريب بطيئة <select id="bgzm"><option value="0">بدون</option><option value="0.06">خفيفة</option><option value="0.12">متوسطة</option><option value="0.2">قوية</option></select></label><small style="display:block">النص مش بيتغبّش. التغبيش والتقريب بيبطّئوا الريندر شوية. المعاينة في التطبيق مش بتعرضهم، الفيديو بس.</small>';
+ a.appendChild(d);const b=d.querySelector('#bgbl'),z=d.querySelector('#bgzm');b.value=String(st.bl||0);z.value=String(st.zm||0);b.onchange=()=>{st.bl=+b.value;save()};z.onchange=()=>{st.zm=+z.value;save()}}
+const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
+})();
