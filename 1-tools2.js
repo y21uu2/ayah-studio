@@ -235,3 +235,16 @@ function add(){const a=document.getElementById('aud3');if(!a||document.getElemen
  const d=document.createElement('div');d.innerHTML='<button class="btn sec sm" id="clpb" style="margin-top:8px">فحص قطع الصوت (Clipping)</button><div id="clpo"></div>';a.appendChild(d);d.querySelector('#clpb').onclick=()=>scan(d.querySelector('#clpo'))}
 const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
 })();
+// ---- per-word colours ----
+(function(){
+const COLS=['','#ffd54a','#7fe0a0','#ff8a80','#82b1ff','#e1bee7'];
+const prev=window.request;
+window.request=function(){const r=prev();if(!r)return r;const wc=st.wc||{};const o={};for(let a=st.f;a<=st.t;a++){const m=wc[st.s+':'+a];if(m){const e=Object.entries(m).filter(([k,v])=>v);if(e.length)o[a]=Object.fromEntries(e)}}if(Object.keys(o).length)r.wc=o;return r};
+function draw(box){const to=Math.min(st.t,st.f+4);let h='<small>اضغط على الكلمة لتغيير لونها (بيلف على ٥ ألوان ثم يرجع للأصلي). أول ٥ آيات بس.</small>';st.wc=st.wc||{};
+ for(let a=st.f;a<=to;a++){const w=Q[st.s-1].ayahs[a-1].split(' ');const m=st.wc[st.s+':'+a]||{};h+=`<div style="direction:rtl;margin:6px 0;font-size:20px;line-height:2"><small>${AD(a)}</small> `+w.map((x,i)=>`<span data-wa="${a}" data-wi="${i}" style="cursor:pointer;padding:0 3px;border-radius:4px;${m[i]?'color:'+m[i]:''}">${x}</span>`).join(' ')+'</div>'}
+ box.innerHTML=h;box.querySelectorAll('[data-wa]').forEach(e=>e.onclick=()=>{const a=e.dataset.wa,i=e.dataset.wi,k=st.s+':'+a;const m=st.wc[k]=st.wc[k]||{};const cur=COLS.indexOf(m[i]||'');const nx=COLS[(cur+1)%COLS.length];if(nx)m[i]=nx;else delete m[i];save();draw(box)})}
+function add(){const a=document.getElementById('aud3');if(!a||document.getElementById('wcb'))return;
+ const c=document.createElement('div');c.className='card';c.id='wcc';c.innerHTML='<h3>ألوان الكلمات</h3><button class="btn sec sm" id="wcb">عرض الكلمات وتلوينها</button><button class="btn sec sm" id="wcr">مسح كل الألوان</button><div id="wco"></div>';a.parentNode.insertBefore(c,a.nextSibling);
+ c.querySelector('#wcb').onclick=()=>draw(c.querySelector('#wco'));c.querySelector('#wcr').onclick=()=>{st.wc={};save();c.querySelector('#wco').innerHTML='<small>اتمسحت</small>'}}
+const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
+})();
