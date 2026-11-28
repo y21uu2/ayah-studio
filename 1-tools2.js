@@ -98,5 +98,66 @@ window.studio=studio2;V.studio=studio2;
 const tpl0=templates;
 function templates2(){tpl0();if(st.low){document.querySelectorAll('#main img').forEach(i=>{const p=document.createElement('small');p.textContent='(الصورة مخفية في وضع الذاكرة المنخفضة)';i.replaceWith(p)})}}
 window.templates=templates2;V.templates=templates2;
+
+// ---- batch 4: juz/hizb/sajdah, repeat check, contrast checker, safe-area, custom template, file naming ----
+let QM=null;const qmeta=async()=>{if(QM)return QM;try{QM=await fetch('qmeta.json').then(r=>r.json())}catch(e){QM=[]}return QM};
+const rq1=window.request;
+window.request=function(){const r=rq1();if(!r)return r;if(st.safe)r.sf=1;if(st.ct&&st.useCt)r.ct=st.ct;return r};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const lumRGB=c=>{const k=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*k[0]+.7152*k[1]+.0722*k[2]};
+const ratio=(a,b)=>{const x=Math.max(a,b),y=Math.min(a,b);return (x+.05)/(y+.05)};
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(c1,c2,t)=>c1.map((v,i)=>v+(c2[i]-v)*t);
+async function posterRGB(url,y0,y1){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const c=document.createElement('canvas');c.width=36;c.height=64;const x=c.getContext('2d');const k=Math.max(36/im.width,64/im.height);x.drawImage(im,(36-im.width*k)/2,(64-im.height*k)/2,im.width*k,im.height*k);const d=x.getImageData(0,Math.floor(64*y0),36,Math.max(1,Math.floor(64*(y1-y0)))).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}return [r/n,g/n,b/n]}
+async function contrast(){const t=st.ct&&st.useCt?{sky:st.ct.sky,text:st.ct.text,gold:st.ct.gold}:TPL[st.tp];let bgT,bgH;
+  if(t.poster||(TPL[st.tp]&&TPL[st.tp].video&&!(st.ct&&st.useCt))){const d=TPL[st.tp].dark??.62;const mT=await posterRGB(TPL[st.tp].poster,.35,.5),mH=await posterRGB(TPL[st.tp].poster,.07,.2);
+    bgT=mT.map(v=>v*d*.2);bgH=mH.map(v=>v*d)}
+  else{const sk=(t.sky||[t.bg1,t.bg2,t.bg2]).map(hex2);const at=y=>y<.5?mix(sk[0],sk[1],y*2):mix(sk[1],sk[2],(y-.5)*2);bgT=at(.43).map(v=>v*.38);bgH=at(.13)}
+  const rt=ratio(lum(t.text),lumRGB(bgT)),rg=ratio(lum(t.gold),lumRGB(bgH));
+  const lv=r=>r>=7?['ok','ممتاز']:r>=4.5?['ok','جيد']:r>=3?['err','ضعيف، ينفع للنص الكبير بس']:['err','سيئ، النص هيتقري بصعوبة'];
+  return [['نص الآية',rt,lv(rt)],['اسم السورة (ذهبي)',rg,lv(rg)]]}
+window.AYCONTRAST=contrast;
+const fileName=()=>{const r=REC.find(x=>x.id===st.r);const d=new Date().toISOString().slice(0,10);return `ayah-${String(st.s).padStart(3,'0')}-${st.f}-${st.t}-${st.r}-${d}.mp4`};
+const refDesc=()=>{const s=Q[st.s-1],r=REC.find(x=>x.id===st.r);const nm=s.ar.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/^سورة\s*/,'').replace('ٱ','ا');return `سورة ${nm} | الآيات ${st.f===st.t?st.f:st.f+'-'+st.t}\nالقارئ: ${r?r.name:''} (المصدر: everyayah.com)\nنص القرآن: api.alquran.cloud (الرسم العثماني)`};
+window.AYNAME=fileName;window.AYDESC=refDesc;
+const hz=(m,n,a)=>{const x=m[n-1][a-1];const hq=x[1];return {juz:x[0],hizb:Math.ceil(hq/4),q:((hq-1)%4)+1,sajda:!!x[2]}};
+const stu1=window.studio;
+window.studio=function(){stu1();const m=$('#main');const s=Q[st.s-1];const adv=$('#adv');
+  const c=H(`<div class="card" id="adv2"><h3>أدوات ٢: معلومات وفحوصات</h3>
+  <div id="inf"><small>...</small></div>
+  <div id="rep"></div>
+  <h4 style="margin:10px 0 4px">فاحص وضوح النص</h4><div id="ctr"><small>...</small></div>
+  <label><input type="checkbox" id="saf"> رفع اسم القارئ فوق منطقة واجهة تيك توك (في الفيديو)</label>
+  <button class="btn sec sm" id="sa">محاكاة منطقة الأمان على المعاينة</button><div id="saw"></div>
+  <h4 style="margin:10px 0 4px">اسم الملف والوصف المرجعي</h4><div class="cap" id="fn"></div><pre id="rd" style="white-space:pre-wrap;font-size:12px"></pre>
+  <h4 style="margin:10px 0 4px">منشئ القوالب الخاص</h4><div id="ctm"></div></div>`);
+  (adv||m.lastChild).after(c);
+  qmeta().then(M=>{if(!M.length){$('#inf').innerHTML='<small>تعذّر تحميل بيانات الأجزاء</small>';return}let L=[];const seen=new Set();let saj=[];for(let a=st.f;a<=st.t;a++){const h=hz(M,st.s,a);seen.add(h.juz+'/'+h.hizb+'/'+h.q);if(h.sajda)saj.push(a)}
+    const f=hz(M,st.s,st.f),l=hz(M,st.s,st.t);$('#inf').innerHTML=`<div class="ok">الجزء ${AD(f.juz)}${l.juz!==f.juz?' → '+AD(l.juz):''} · الحزب ${AD(f.hizb)} (ربع ${AD(f.q)})</div>`+(saj.length?`<div class="err" style="color:var(--gold,#d4b46a)">۩ سجدة تلاوة في الآية ${saj.map(AD).join('، ')}</div>`:'<small>لا توجد سجدة تلاوة في هذا النطاق.</small>')+'<small>مصدر بيانات الجزء والحزب والسجدة: api.alquran.cloud</small>'});
+  {const ps=LS.g('projects',[]);const now=Date.now();const hits=ps.filter(p=>p.s===st.s&&!(p.t<st.f||p.f>st.t)&&now-p.created<30*864e5);
+   $('#rep').innerHTML=hits.length?`<div class="err">⚠ نطاق مكرر: استخدمته قبل كده في ${hits.length} مشروع خلال آخر ٣٠ يوم (${hits.slice(0,3).map(p=>AD(p.f)+'-'+AD(p.t)).join('، ')})</div>`:'<div class="ok">✔ النطاق ده ما اتستخدمش في مشاريعك آخر ٣٠ يوم</div>';
+   const cnt=st.t-st.f+1;$('#rep').innerHTML+=`<small>تسلسل الآيات: ${AD(st.f)} إلى ${AD(st.t)} (${AD(cnt)} آية متصلة، بدون نقص)</small>`}
+  contrast().then(r=>{$('#ctr').innerHTML=r.map(x=>`<div class="${x[2][0]}">${x[2][0]==='ok'?'✔':'✖'} ${x[0]}: ${x[1].toFixed(1)}:1 (${x[2][1]})</div>`).join('')+'<small>تقدير حسابي (WCAG) على لون الخلفية عند مكان النص بعد التعتيم، مش قياس على فيديو فعلي.</small>'}).catch(e=>{$('#ctr').innerHTML='<small>تعذّر الحساب</small>'});
+  const sf=$('#saf');sf.checked=!!st.safe;sf.onchange=()=>{st.safe=sf.checked;save()};
+  $('#sa').onclick=()=>{const b=$('#saw');b.innerHTML=`<div style="position:relative;width:200px;aspect-ratio:9/16;background:#222;border-radius:8px;overflow:hidden;margin-top:6px"><div style="position:absolute;inset:0 0 auto 0;height:12%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;inset:auto 0 0 0;height:${st.safe?'20':'20'}%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;top:50%;bottom:20%;right:0;width:15%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;top:7%;height:20%;left:0;right:0;border:1px dashed #d4b46a;color:#d4b46a;font-size:9px;text-align:center">اسم السورة</div><div style="position:absolute;top:43%;height:20%;left:8%;right:8%;border:1px dashed #fff;color:#fff;font-size:9px;text-align:center">الآية</div><div style="position:absolute;top:${st.safe?'70%':'94%'};left:0;right:0;border:1px dashed #d4b46a;color:#d4b46a;font-size:9px;text-align:center">القارئ</div></div><small>الأحمر = مناطق تقريبية بتغطيها واجهة تيك توك (اللي فوق، والكابشن تحت، والأزرار على الجنب). النسب تقريبية مش أرقام رسمية من تيك توك.</small>`};
+  $('#fn').textContent=fileName();$('#rd').textContent=refDesc();
+  // custom template maker
+  const ctl=LS.g('ctpls',[]);const cur=st.ct||{sky:['#02040c','#0a1633','#1b2f57'],glow:'#3b5b8f',cloud:'#7f93c0',stars:220,moon:true,gold:'#e0c27a',text:'#fbf7ea'};
+  const col=(id,v,l)=>`<label style="display:inline-block;margin:3px">${l}<input type="color" id="${id}" value="${v}"></label>`;
+  $('#ctm').innerHTML=`<small>صمّم ألوان خلفية سماء ومسجد ونصوص، وتتحفظ في المتصفح وتتبعت مع الطلب.</small><div>${col('c0',cur.sky[0],'سماء أعلى')}${col('c1',cur.sky[1],'وسط')}${col('c2',cur.sky[2],'أفق')}${col('cg',cur.glow,'توهج')}${col('cc',cur.cloud,'سحاب')}${col('cx',cur.text,'النص')}${col('cd',cur.gold,'الذهبي')}</div>
+  <label><input type="checkbox" id="cm" ${cur.moon?'checked':''}> قمر</label> <label>نجوم <input type="range" id="cs" min="0" max="400" value="${cur.stars}"></label>
+  <div id="cpv" class="pv" style="max-height:120px;aspect-ratio:auto;height:110px"><div class="a" style="font-size:20px">﴿ قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴾</div></div>
+  <label><input type="checkbox" id="uct" ${st.useCt?'checked':''}> استخدم القالب الخاص في التنفيذ</label>
+  <div class="row"><input id="cn" placeholder="اسم القالب" style="flex:1"><button class="btn sec sm" id="csv">حفظ</button></div><div id="cls"></div>`;
+  const rd=()=>({sky:[$('#c0').value,$('#c1').value,$('#c2').value],glow:$('#cg').value,cloud:$('#cc').value,stars:+$('#cs').value,moon:$('#cm').checked,gold:$('#cd').value,text:$('#cx').value});
+  const pv=()=>{const v=rd();const p=$('#cpv');p.style.background=`linear-gradient(${v.sky.join(',')})`;p.style.color=v.text;p.firstChild.style.color=v.text};pv();
+  const upd=()=>{const v=rd();st.ct=v;save();pv()};['c0','c1','c2','cg','cc','cx','cd','cs','cm'].forEach(i=>$('#'+i).oninput=upd);
+  $('#uct').onchange=e=>{st.useCt=e.target.checked;if(st.useCt)st.ct=rd();save();studio()};
+  const lst=()=>{$('#cls').innerHTML=LS.g('ctpls',[]).map((x,i)=>`<div class="li"><div><b>${x.n}</b></div><div class="row"><button class="btn sm sec" data-ld="${i}">تحميل</button><button class="btn sm sec" data-dl="${i}">حذف</button></div></div>`).join('');
+    document.querySelectorAll('[data-ld]').forEach(b=>b.onclick=()=>{const x=LS.g('ctpls',[])[b.dataset.ld];st.ct=x.v;st.useCt=true;save();studio()});
+    document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const a=LS.g('ctpls',[]);a.splice(b.dataset.dl,1);LS.s('ctpls',a);lst()})};lst();
+  $('#csv').onclick=()=>{const n=$('#cn').value.trim();if(!n)return toast('اكتب اسم القالب');const a=LS.g('ctpls',[]);a.unshift({n,v:rd()});LS.s('ctpls',a.slice(0,20));lst();toast('اتحفظ')};
+};
+V.studio=window.studio;
 const w8=setInterval(()=>{if(typeof Q!=="undefined"&&Q){clearInterval(w8);autosaveInit()}},200);
 })();
