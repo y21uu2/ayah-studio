@@ -102,7 +102,7 @@ window.templates=templates2;V.templates=templates2;
 // ---- batch 4: juz/hizb/sajdah, repeat check, contrast checker, safe-area, custom template, file naming ----
 let QM=null;const qmeta=async()=>{if(QM)return QM;try{QM=await fetch('qmeta.json').then(r=>r.json())}catch(e){QM=[]}return QM};
 const rq1=window.request;
-window.request=function(){const r=rq1();if(!r)return r;if(st.safe)r.sf=1;if(st.ct&&st.useCt)r.ct=st.ct;return r};
+window.request=function(){const r=rq1();if(!r)return r;if(st.safe!==false)r.sf=1;if(st.ct&&st.useCt)r.ct=st.ct;return r};
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const lumRGB=c=>{const k=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*k[0]+.7152*k[1]+.0722*k[2]};
 const ratio=(a,b)=>{const x=Math.max(a,b),y=Math.min(a,b);return (x+.05)/(y+.05)};
@@ -127,7 +127,7 @@ window.studio=function(){stu1();const m=$('#main');const s=Q[st.s-1];const adv=$
   <div id="inf"><small>...</small></div>
   <div id="rep"></div>
   <h4 style="margin:10px 0 4px">فاحص وضوح النص</h4><div id="ctr"><small>...</small></div>
-  <label><input type="checkbox" id="saf"> رفع اسم القارئ فوق منطقة واجهة تيك توك (في الفيديو)</label>
+  <label><input type="checkbox" id="saf"> رفع اسم القارئ فوق منطقة واجهة تيك توك (مفعّل افتراضيًا، تقدر تقفله)</label>
   <button class="btn sec sm" id="sa">محاكاة منطقة الأمان على المعاينة</button><div id="saw"></div>
   <h4 style="margin:10px 0 4px">اسم الملف والوصف المرجعي</h4><div class="cap" id="fn"></div><pre id="rd" style="white-space:pre-wrap;font-size:12px"></pre>
   <h4 style="margin:10px 0 4px">منشئ القوالب الخاص</h4><div id="ctm"></div></div>`);
@@ -138,8 +138,8 @@ window.studio=function(){stu1();const m=$('#main');const s=Q[st.s-1];const adv=$
    $('#rep').innerHTML=hits.length?`<div class="err">⚠ نطاق مكرر: استخدمته قبل كده في ${hits.length} مشروع خلال آخر ٣٠ يوم (${hits.slice(0,3).map(p=>AD(p.f)+'-'+AD(p.t)).join('، ')})</div>`:'<div class="ok">✔ النطاق ده ما اتستخدمش في مشاريعك آخر ٣٠ يوم</div>';
    const cnt=st.t-st.f+1;$('#rep').innerHTML+=`<small>تسلسل الآيات: ${AD(st.f)} إلى ${AD(st.t)} (${AD(cnt)} آية متصلة، بدون نقص)</small>`}
   contrast().then(r=>{$('#ctr').innerHTML=r.map(x=>`<div class="${x[2][0]}">${x[2][0]==='ok'?'✔':'✖'} ${x[0]}: ${x[1].toFixed(1)}:1 (${x[2][1]})</div>`).join('')+'<small>تقدير حسابي (WCAG) على لون الخلفية عند مكان النص بعد التعتيم، مش قياس على فيديو فعلي.</small>'}).catch(e=>{$('#ctr').innerHTML='<small>تعذّر الحساب</small>'});
-  const sf=$('#saf');sf.checked=!!st.safe;sf.onchange=()=>{st.safe=sf.checked;save()};
-  $('#sa').onclick=()=>{const b=$('#saw');b.innerHTML=`<div style="position:relative;width:200px;aspect-ratio:9/16;background:#222;border-radius:8px;overflow:hidden;margin-top:6px"><div style="position:absolute;inset:0 0 auto 0;height:12%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;inset:auto 0 0 0;height:${st.safe?'20':'20'}%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;top:50%;bottom:20%;right:0;width:15%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;top:7%;height:20%;left:0;right:0;border:1px dashed #d4b46a;color:#d4b46a;font-size:9px;text-align:center">اسم السورة</div><div style="position:absolute;top:43%;height:20%;left:8%;right:8%;border:1px dashed #fff;color:#fff;font-size:9px;text-align:center">الآية</div><div style="position:absolute;top:${st.safe?'70%':'94%'};left:0;right:0;border:1px dashed #d4b46a;color:#d4b46a;font-size:9px;text-align:center">القارئ</div></div><small>الأحمر = مناطق تقريبية بتغطيها واجهة تيك توك (اللي فوق، والكابشن تحت، والأزرار على الجنب). النسب تقريبية مش أرقام رسمية من تيك توك.</small>`};
+  const sf=$('#saf');sf.checked=st.safe!==false;sf.onchange=()=>{st.safe=sf.checked;save()};
+  $('#sa').onclick=()=>{const b=$('#saw');b.innerHTML=`<div style="position:relative;width:200px;aspect-ratio:9/16;background:#222;border-radius:8px;overflow:hidden;margin-top:6px"><div style="position:absolute;inset:0 0 auto 0;height:12%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;inset:auto 0 0 0;height:${st.safe?'20':'20'}%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;top:50%;bottom:20%;right:0;width:15%;background:rgba(255,0,0,.35)"></div><div style="position:absolute;top:7%;height:20%;left:0;right:0;border:1px dashed #d4b46a;color:#d4b46a;font-size:9px;text-align:center">اسم السورة</div><div style="position:absolute;top:43%;height:20%;left:8%;right:8%;border:1px dashed #fff;color:#fff;font-size:9px;text-align:center">الآية</div><div style="position:absolute;top:${st.safe!==false?'70%':'94%'};left:0;right:0;border:1px dashed #d4b46a;color:#d4b46a;font-size:9px;text-align:center">القارئ</div></div><small>الأحمر = مناطق تقريبية بتغطيها واجهة تيك توك (اللي فوق، والكابشن تحت، والأزرار على الجنب). النسب تقريبية مش أرقام رسمية من تيك توك.</small>`};
   $('#fn').textContent=fileName();$('#rd').textContent=refDesc();
   // custom template maker
   const ctl=LS.g('ctpls',[]);const cur=st.ct||{sky:['#02040c','#0a1633','#1b2f57'],glow:'#3b5b8f',cloud:'#7f93c0',stars:220,moon:true,gold:'#e0c27a',text:'#fbf7ea'};
