@@ -207,15 +207,16 @@ const w8=setInterval(()=>{if(typeof Q!=="undefined"&&Q){clearInterval(w8);autosa
 // ---- audio options: slow listening, loudness normalising, mono ----
 (function(){
 const rq=window.request;
-window.request=function(){const r=rq();if(!r)return r;const sp=+st.sp;if(sp&&sp<1&&sp>=.7)r.sp=sp;if(st.nm)r.nm=1;if(st.mo)r.mo=1;return r};
+window.request=function(){const r=rq();if(!r)return r;const sp=+st.sp;if(sp&&sp<1&&sp>=.7)r.sp=sp;if(st.nm)r.nm=1;if(st.mo)r.mo=1;if(+st.rp>1)r.rp=+st.rp;return r};
 function add(){const a=document.getElementById('adv2');if(!a||document.getElementById('aud3'))return;
  const d=document.createElement('div');d.id='aud3';d.innerHTML='<h4 style="margin:10px 0 4px">خيارات الصوت</h4>'+
  '<label>سرعة التلاوة (الاستماع البطيء): <select id="spd"><option value="1">عادية</option><option value="0.9">٠٫٩</option><option value="0.8">٠٫٨</option><option value="0.7">٠٫٧</option></select></label><br>'+
+ '<label>تكرار كل آية: <select id="rpt"><option value="1">مرة</option><option value="2">مرتين</option><option value="3">٣ مرات</option></select></label><br>'+
  '<label><input type="checkbox" id="nmz"> ضبط مستوى الصوت (حوالي -16 LUFS)</label><br>'+
  '<label><input type="checkbox" id="mon"> صوت أحادي (mono)</label>'+
  '<small style="display:block">السرعة البطيئة بتحافظ على درجة الصوت. الضبط تقريبي.</small>';
  a.appendChild(d);const sp=d.querySelector('#spd');sp.value=String(st.sp||1);sp.onchange=()=>{st.sp=+sp.value;save()};
- const n=d.querySelector('#nmz');n.checked=!!st.nm;n.onchange=()=>{st.nm=n.checked;save()};
+ const rp=d.querySelector('#rpt');rp.value=String(st.rp||1);rp.onchange=()=>{st.rp=+rp.value;save()};const n=d.querySelector('#nmz');n.checked=!!st.nm;n.onchange=()=>{st.nm=n.checked;save()};
  const m=d.querySelector('#mon');m.checked=!!st.mo;m.onchange=()=>{st.mo=m.checked;save()}}
 const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
 })();
