@@ -248,3 +248,12 @@ function add(){const a=document.getElementById('aud3');if(!a||document.getElemen
  c.querySelector('#wcb').onclick=()=>draw(c.querySelector('#wco'));c.querySelector('#wcr').onclick=()=>{st.wc={};save();c.querySelector('#wco').innerHTML='<small>اتمسحت</small>'}}
 const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
 })();
+// ---- font choice ----
+(function(){
+const prev=window.request;
+window.request=function(){const r=prev();if(!r)return r;if(st.fn&&st.fn!=='amiri')r.fn=st.fn;return r};
+function add(){const a=document.getElementById('aud3');if(!a||document.getElementById('fnt'))return;
+ const d=document.createElement('div');d.innerHTML='<h4 style="margin:10px 0 4px">الخط</h4><label><select id="fnt"><option value="amiri">أميري قرآن (الافتراضي، الأنسب للمصحف)</option><option value="naskh">نوتو نسخ (تجريبي: علامات الوقف أصغر، ورقم الآية بشكل مختلف)</option></select></label><small style="display:block">كل الخطوط مفتوحة الترخيص (OFL). المعاينة في التطبيق بتفضل بخط أميري، والفيديو بيطلع بالخط المختار.</small>';
+ a.appendChild(d);const s=d.querySelector('#fnt');s.value=st.fn||'amiri';s.onchange=()=>{st.fn=s.value;save()}}
+const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
+})();
