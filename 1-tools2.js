@@ -257,3 +257,12 @@ function add(){const a=document.getElementById('aud3');if(!a||document.getElemen
  a.appendChild(d);const s=d.querySelector('#fnt');s.value=st.fn||'amiri';s.onchange=()=>{st.fn=s.value;save()}}
 const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
 })();
+// ---- brand text (small name under the reader name) ----
+(function(){
+const prev=window.request;
+window.request=function(){const r=prev();if(!r)return r;const b=(st.br||'').trim().slice(0,30);if(b)r.br=b;return r};
+function add(){const a=document.getElementById('aud3');if(!a||document.getElementById('brt'))return;
+ const d=document.createElement('div');d.innerHTML='<h4 style="margin:10px 0 4px">اسم الحساب / العلامة (نص صغير تحت اسم القارئ)</h4><input id="brt" maxlength="30" placeholder="@yoyo.kick.clips" style="width:100%;direction:ltr"><small style="display:block">نص فقط (مش صورة لوجو): الصور مبتتبعتش في طلب الواتساب. بيتحفظ على الجهاز.</small>';
+ a.appendChild(d);const i=d.querySelector('#brt');i.value=st.br||'';i.oninput=()=>{st.br=i.value;save()}}
+const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
+})();
