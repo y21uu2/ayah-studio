@@ -220,3 +220,18 @@ function add(){const a=document.getElementById('adv2');if(!a||document.getElemen
  const m=d.querySelector('#mon');m.checked=!!st.mo;m.onchange=()=>{st.mo=m.checked;save()}}
 const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
 })();
+// ---- clipping detector ----
+(function(){
+async function scan(out){out.innerHTML='<small>بحمّل الصوت وبفحصه...</small>';
+ try{const r=REC.find(x=>x.id===st.r);const ac=new (window.AudioContext||window.webkitAudioContext)();const rows=[];const to=Math.min(st.t,st.f+9);
+  for(let a=st.f;a<=to;a++){const u=EA+r.sub+'/'+String(st.s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
+   const buf=await fetch(u).then(x=>{if(!x.ok)throw new Error('http '+x.status);return x.arrayBuffer()});const ab=await ac.decodeAudioData(buf);let pk=0,cl=0,n=0;
+   for(let c=0;c<ab.numberOfChannels;c++){const d=ab.getChannelData(c);for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v;if(v>=0.99)cl++;n++}}
+   rows.push({a,pk,cl,n,db:20*Math.log10(pk||1e-9)})}
+  window.AYCLIP=rows;
+  out.innerHTML=rows.map(x=>{const bad=x.cl>0;return `<div class="${bad?'err':'ok'}">${bad?'⚠':'✔'} آية ${AD(x.a)}: أعلى مستوى ${x.db.toFixed(1)} dBFS${bad?'، عينات مقطوعة: '+AD(x.cl):''}</div>`}).join('')+(st.t>to?`<small>فُحصت أول ${AD(to-st.f+1)} آيات فقط</small>`:'')+'<small>الفحص على ملف التلاوة الأصلي قبل التطبيع.</small>'}
+ catch(e){out.innerHTML='<div class="err">✖ تعذّر الفحص: '+e.message+'</div>';window.AYCLIP={err:String(e)}}}
+function add(){const a=document.getElementById('aud3');if(!a||document.getElementById('clpb'))return;
+ const d=document.createElement('div');d.innerHTML='<button class="btn sec sm" id="clpb" style="margin-top:8px">فحص قطع الصوت (Clipping)</button><div id="clpo"></div>';a.appendChild(d);d.querySelector('#clpb').onclick=()=>scan(d.querySelector('#clpo'))}
+const t=setInterval(add,500);setTimeout(()=>clearInterval(t),60000);
+})();
